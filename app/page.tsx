@@ -90,13 +90,22 @@ export default function Home() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {["CVE-2024-1234", "Log4j Variant", "Exchange Server Patch"].map((threat, i) => (
+              {[
+                { title: "CrowdStrike Outage", source: "Market Oracle", impact: "CRWD -12%", sentiment: "Bearish" },
+                { title: "Log4j Variant", source: "CISA", impact: "Tech Sector", sentiment: "Neutral" },
+                { title: "Exchange Server Patch", source: "Microsoft", impact: "MSFT -0.5%", sentiment: "Neutral" }
+              ].map((threat, i) => (
                 <div key={i} className="flex items-center justify-between rounded-md border border-slate-800 p-3 bg-slate-900/50">
-                  <div className="flex items-center space-x-2">
-                    <AlertTriangle className="h-4 w-4 text-orange-500" />
-                    <span className="text-sm font-medium text-slate-300">{threat}</span>
+                  <div className="flex flex-col space-y-1">
+                    <div className="flex items-center space-x-2">
+                      <AlertTriangle className="h-4 w-4 text-orange-500" />
+                      <span className="text-sm font-medium text-slate-300">{threat.title}</span>
+                    </div>
+                    <span className="text-xs text-slate-500 ml-6">{threat.source}</span>
                   </div>
-                  <span className="text-xs text-slate-500">High</span>
+                  <div className={`text-xs px-2 py-1 rounded ${threat.sentiment === 'Bearish' ? 'bg-red-900/30 text-red-400' : 'bg-slate-800 text-slate-400'}`}>
+                    {threat.impact}
+                  </div>
                 </div>
               ))}
             </div>

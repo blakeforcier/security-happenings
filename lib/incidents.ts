@@ -30,6 +30,12 @@ export interface Incident {
     playbook?: Playbook;
     evidence: Evidence[];
     notes: { author: string; date: string; text: string }[];
+    whiteHatAnalysis?: {
+        vulnType?: string;
+        cvssScore?: number;
+        exploitable?: boolean;
+        remediation?: string;
+    };
 }
 
 // Mock Playbooks

@@ -7,6 +7,11 @@ export interface ThreatItem {
     source: 'CISA_ADVISORY' | 'CISA_KEV' | 'BLEEPING_COMPUTER' | 'HACKER_NEWS' | 'MANUAL';
     severity?: string;
     tags?: string[];
+    marketImpact?: {
+        affectedTickers: string[];
+        priceChange?: number;
+        sentiment?: "Bearish" | "Neutral" | "Bullish";
+    };
 }
 
 export interface CisaKevItem {
