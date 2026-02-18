@@ -1,117 +1,84 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Activity, AlertOctagon, ShieldCheck, ShieldAlert, AlertTriangle } from "lucide-react"
+
+import { MOCK_SECURITY_EVENTS } from '../lib/mock-data';
 
 export default function Home() {
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-100">Security Operations Dashboard</h1>
-        <span className="flex items-center text-sm text-slate-400">
-          <span className="mr-2 h-2 w-2 rounded-full bg-cyan-500 animate-pulse"></span>
-          System Operational
-        </span>
-      </div>
+    <div className="min-h-screen bg-slate-900 text-slate-100 font-sans">
+      {/* Header */}
+      <header className="bg-slate-800 border-b border-slate-700 p-6 flex justify-between items-center">
+        <h1 className="text-2xl font-bold flex items-center gap-2">
+          <span className="text-emerald-500">🛡️</span> Security Happenings
+        </h1>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 px-3 py-1 rounded bg-slate-700 text-sm">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Pipeline: ACTIVE
+          </div>
+          <div className="text-xs text-slate-400">
+            v0.1.0-alpha
+          </div>
+        </div>
+      </header>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-slate-200">Active Threats</CardTitle>
-            <Activity className="h-4 w-4 text-cyan-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-slate-100">12</div>
-            <p className="text-xs text-slate-400">+2 from last hour</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-slate-200">Blocked IPs</CardTitle>
-            <ShieldAlert className="h-4 w-4 text-red-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-slate-100">1,248</div>
-            <p className="text-xs text-slate-400">+18% from yesterday</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-slate-200">System Health</CardTitle>
-            <ShieldCheck className="h-4 w-4 text-green-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-slate-100">98.2%</div>
-            <p className="text-xs text-slate-400">All services nominal</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-slate-200">Open Incidents</CardTitle>
-            <AlertOctagon className="h-4 w-4 text-orange-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-slate-100">3</div>
-            <p className="text-xs text-slate-400">1 Critical via SIEM</p>
-          </CardContent>
-        </Card>
-      </div>
+      {/* Main Content */}
+      <main className="p-6 max-w-7xl mx-auto">
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4">
-          <CardHeader>
-            <CardTitle>Recent Activity</CardTitle>
-            <CardDescription>
-              Latest security events and logs from connected systems.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="flex items-center">
-                  <div className="ml-4 space-y-1">
-                    <p className="text-sm font-medium leading-none text-slate-200">
-                      Suspicious Login Attempt
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      user@example.com - IP: 192.168.1.10{i}
-                    </p>
+        {/* Stats Row */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+          <div className="bg-slate-800 p-4 rounded-lg border border-slate-700">
+            <h3 className="text-slate-400 text-sm font-medium">Critical Issues</h3>
+            <p className="text-3xl font-bold text-red-500 mt-2">1</p>
+          </div>
+          <div className="bg-slate-800 p-4 rounded-lg border border-slate-700">
+            <h3 className="text-slate-400 text-sm font-medium">Open Alerts</h3>
+            <p className="text-3xl font-bold text-amber-500 mt-2">3</p>
+          </div>
+          <div className="bg-slate-800 p-4 rounded-lg border border-slate-700">
+            <h3 className="text-slate-400 text-sm font-medium">Systems Monitored</h3>
+            <p className="text-3xl font-bold text-emerald-500 mt-2">128</p>
+          </div>
+          <div className="bg-slate-800 p-4 rounded-lg border border-slate-700">
+            <h3 className="text-slate-400 text-sm font-medium">Last Scan</h3>
+            <p className="text-3xl font-bold text-blue-400 mt-2">2m ago</p>
+          </div>
+        </div>
+
+        {/* Alerts List */}
+        <div className="bg-slate-800 rounded-lg border border-slate-700 overflow-hidden">
+          <div className="p-4 border-b border-slate-700 bg-slate-800/50 flex justify-between items-center">
+            <h2 className="text-lg font-semibold text-slate-200">Latest Intelligence</h2>
+            <button className="text-xs bg-slate-700 hover:bg-slate-600 px-3 py-1 rounded transition">Refresh Feed</button>
+          </div>
+
+          <div className="divide-y divide-slate-700">
+            {MOCK_SECURITY_EVENTS.map((event) => (
+              <div key={event.id} className="p-4 hover:bg-slate-700/50 transition">
+                <div className="flex justify-between items-start mb-1">
+                  <div className="flex items-center gap-3">
+                    <span className={`px-2 py-0.5 text-xs rounded font-bold ${event.severity === 'CRITICAL' ? 'bg-red-500/20 text-red-400 border border-red-500/30' :
+                        event.severity === 'HIGH' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
+                          event.severity === 'MEDIUM' ? 'bg-yellow-500/20 text-yellow-100 border border-yellow-500/30' :
+                            'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+                      }`}>
+                      {event.severity}
+                    </span>
+                    <h3 className="font-medium text-slate-100">{event.title}</h3>
                   </div>
-                  <div className="ml-auto font-medium text-slate-400 text-xs">If ago</div>
+                  <span className="text-xs text-slate-500 font-mono">{event.timestamp.split('T')[0]}</span>
                 </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-        <Card className="col-span-3">
-          <CardHeader>
-            <CardTitle>Threat Intelligence</CardTitle>
-            <CardDescription>
-              Latest advisories from sources.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {[
-                { title: "CrowdStrike Outage", source: "Market Oracle", impact: "CRWD -12%", sentiment: "Bearish" },
-                { title: "Log4j Variant", source: "CISA", impact: "Tech Sector", sentiment: "Neutral" },
-                { title: "Exchange Server Patch", source: "Microsoft", impact: "MSFT -0.5%", sentiment: "Neutral" }
-              ].map((threat, i) => (
-                <div key={i} className="flex items-center justify-between rounded-md border border-slate-800 p-3 bg-slate-900/50">
-                  <div className="flex flex-col space-y-1">
-                    <div className="flex items-center space-x-2">
-                      <AlertTriangle className="h-4 w-4 text-orange-500" />
-                      <span className="text-sm font-medium text-slate-300">{threat.title}</span>
-                    </div>
-                    <span className="text-xs text-slate-500 ml-6">{threat.source}</span>
-                  </div>
-                  <div className={`text-xs px-2 py-1 rounded ${threat.sentiment === 'Bearish' ? 'bg-red-900/30 text-red-400' : 'bg-slate-800 text-slate-400'}`}>
-                    {threat.impact}
-                  </div>
+                <p className="text-sm text-slate-400 mt-1">{event.description}</p>
+                <div className="mt-2 text-xs text-slate-500 flex items-center gap-2">
+                  <span className="font-semibold text-slate-600 uppercase tracking-wider">Source:</span>
+                  {event.source}
+                  <span className="mx-1">•</span>
+                  <span className="font-mono text-slate-600">ID: {event.id}</span>
                 </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </main>
     </div>
-  )
+  );
 }
