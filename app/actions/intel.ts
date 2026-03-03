@@ -6,11 +6,17 @@ import { ThreatItem, CisaKevItem } from '@/lib/intel';
 
 export async function getIntelData(): Promise<ThreatItem[]> {
     try {
+        const config = {
+            headers: {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+            }
+        };
+
         const [cisaAdvisories, cisaKev, bleepingComputer, hackerNews] = await Promise.allSettled([
-            axios.get('https://www.cisa.gov/cybersecurity-advisories/all.xml'),
-            axios.get('https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'),
-            axios.get('https://www.bleepingcomputer.com/feed/'),
-            axios.get('https://feeds.feedburner.com/TheHack')
+            axios.get('https://www.cisa.gov/cybersecurity-advisories/all.xml', config),
+            axios.get('https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json', config),
+            axios.get('https://www.bleepingcomputer.com/feed/', config),
+            axios.get('https://feeds.feedburner.com/TheHackersNews', config)
         ]);
 
         let items: ThreatItem[] = [];
@@ -109,6 +115,90 @@ export async function getIntelData(): Promise<ThreatItem[]> {
 
     } catch (error) {
         console.error("Server Action Intel Fetch Error:", error);
+        return [];
+    }
+}
+
+export interface UrlHausItem {
+    id: string;
+    date_added: string;
+    url: string;
+    url_status: string;
+    last_online: string | null;
+    threat: string;
+    tags: string[] | null;
+    urlhaus_link: string;
+    reporter: string;
+}
+
+// Helper to parse CSV line respecting quotes
+function parseCsvLine(line: string): string[] {
+    const result = [];
+    let startValueIndex = 0;
+    let inQuotes = false;
+
+    for (let i = 0; i < line.length; i++) {
+        if (line[i] === '"') {
+            inQuotes = !inQuotes;
+        } else if (line[i] === ',' && !inQuotes) {
+            let val = line.substring(startValueIndex, i).trim();
+            if (val.startsWith('"') && val.endsWith('"')) {
+                val = val.substring(1, val.length - 1);
+            }
+            result.push(val);
+            startValueIndex = i + 1;
+        }
+    }
+    // Push the last value
+    let val = line.substring(startValueIndex).trim();
+    if (val.startsWith('"') && val.endsWith('"')) {
+        val = val.substring(1, val.length - 1);
+    }
+    result.push(val);
+
+    return result;
+}
+
+export async function getUrlHausData(): Promise<UrlHausItem[]> {
+    try {
+        // Fetch the public CSV export instead of the authenticated API
+        // This is a ~4MB file, but we only need the top 50 lines.
+        // Ideally we would stream it, but for simplicity we fetch and slice.
+        const response = await axios.get('https://urlhaus.abuse.ch/downloads/csv_recent/');
+
+        if (!response.data) return [];
+
+        const lines = response.data.split('\n');
+        const items: UrlHausItem[] = [];
+
+        // Skip comments (#) and empty lines
+        // CSV Format: id,dateadded,url,url_status,last_online,threat,tags,urlhaus_link,reporter
+
+        for (const line of lines) {
+            if (line.startsWith('#') || !line.trim()) continue;
+
+            const cols = parseCsvLine(line);
+            if (cols.length < 8) continue; // Ensure enough columns
+
+            items.push({
+                id: cols[0],
+                date_added: cols[1],
+                url: cols[2],
+                url_status: cols[3],
+                last_online: cols[4],
+                threat: cols[5],
+                tags: cols[6] ? cols[6].split(',') : [],
+                urlhaus_link: cols[7],
+                reporter: cols[8]
+            });
+
+            if (items.length >= 1000) break;
+        }
+
+        return items;
+
+    } catch (error) {
+        console.error("Error fetching URLhaus data", error);
         return [];
     }
 }

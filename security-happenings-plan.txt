@@ -1,0 +1,190 @@
+
+# Security Happenings — Project Plan
+
+## Purpose
+
+Security Happenings is a practitioner‑first security application designed to help answer one core question:
+
+> “What security‑relevant things happened, why do they matter, and what should I pay attention to next?”
+
+This project prioritizes **signal over noise**, **clarity over volume**, and **daily usability over theoretical completeness**.
+
+This document outlines a general, phased plan to evolve the project from an early Next.js application into a genuinely useful and trustworthy security tool.
+
+---
+
+## North‑Star Outcome
+
+When a user opens Security Happenings, they should be able to:
+
+- Quickly understand what matters today
+- Spend less time scanning feeds and logs
+- Make better security decisions with less effort
+
+This project is **not**:
+- A SIEM
+- A SOC platform
+- A log ingestion or alerting system (at least initially)
+
+---
+
+## Phase 0 — Direction & Intent
+
+**Goal:** Prevent feature sprawl and misalignment.
+
+### Outcomes
+- A clear mental model for what the app does
+- Explicit non‑goals to reduce unnecessary complexity
+
+### Focus
+- Write a short vision statement
+- Define the primary user (security practitioner)
+- Decide what problems the app will *not* try to solve
+
+---
+
+## Phase 1 — Foundation & Structure
+
+**Goal:** Make the project feel intentional and stable.
+
+### Outcomes
+- A clean repository structure
+- A basic but consistent UI shell
+- Clear conventions for adding new features
+
+### Focus
+- Improve README clarity
+- Establish layout and navigation
+- Decide where “data” lives (even if mocked)
+- Create meaningful empty states
+
+No complex logic or integrations yet.
+
+---
+
+## Phase 2 — First Useful Experience
+
+**Goal:** Deliver real value as early as possible.
+
+### Core Use Case
+> “Show me the most important security happenings right now.”
+
+### Outcomes
+- A single page that is immediately useful
+- Clear summaries written in human language
+- Links to original sources for deeper reading
+
+### Focus
+- Scannability over completeness
+- Static or manually curated data is acceptable
+- Optimize for reading, not interaction
+
+This is the **minimum lovable product**.
+
+---
+
+## Phase 3 — Make It Repeatable
+
+**Goal:** Turn one‑off content into a system.
+
+### Outcomes
+- A consistent “happening” structure
+- Predictable rendering as content grows
+- Easier content expansion
+
+### Focus
+- Define a standard data model (title, summary, severity, source, date)
+- Normalize terminology (event, signal, incident)
+- Ensure UI behaves consistently with more data
+
+---
+
+## Phase 4 — Prioritization & Signal
+
+**Goal:** Reduce noise and increase clarity.
+
+### Outcomes
+- Users instantly know what matters most
+- Lower cognitive load
+- Stronger differentiation from feeds and dashboards
+
+### Focus
+- Rank or group items by importance
+- Add lightweight tags or categories
+- Visually emphasize “why this matters”
+
+This is where the app becomes *great*, not just useful.
+
+---
+
+## Phase 5 — Personal Relevance (Optional but Powerful)
+
+**Goal:** Make the app feel personal and sticky.
+
+### Outcomes
+- The app adapts to the user
+- Repeated use becomes more valuable
+
+### Focus
+- Bookmarking or starring items
+- Hiding irrelevant domains
+- Marking items as “applies to me”
+
+Accounts are not required at this stage; local state is sufficient.
+
+---
+
+## Phase 6 — Polish, Trust, and Credibility
+
+**Goal:** Make the app feel reliable and professional.
+
+### Outcomes
+- Users trust what they see
+- The app feels calm, neutral, and credible
+
+### Focus
+- Clear timestamps
+- Source attribution everywhere
+- Neutral, non‑sensational language
+- Thoughtful empty and loading states
+
+Security tools succeed or fail on trust.
+
+---
+
+## Phase 7 — Explicitly Deferred Work
+
+**Goal:** Protect the project from unnecessary complexity.
+
+### Deferred Until Proven Necessary
+- Log ingestion
+- Alerting engines
+- Correlation systems
+- “AI SOC” features
+- SIEM‑like capabilities
+
+These should only be reconsidered after sustained, consistent use.
+
+---
+
+## Guiding Principles
+
+- Build one phase at a time
+- Ship small, usable improvements
+- Prefer clarity over automation
+- Avoid building for hypothetical users
+- Optimize for daily use, not demos
+
+---
+
+## Success Criteria
+
+This project is successful if:
+- You open it daily
+- It saves you time
+- It helps you decide what matters
+- You would recommend it to another security practitioner
+
+---
+
+End of plan.

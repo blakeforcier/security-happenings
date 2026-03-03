@@ -53,46 +53,63 @@ export default function IncidentsPage() {
             <div className="rounded-md border border-slate-800 bg-slate-900/50">
                 <div className="p-4">
                     <table className="w-full text-sm text-left">
-                        <thead className="text-xs text-slate-400 uppercase bg-slate-900/50 border-b border-slate-800">
+                        <thead className="text-[10px] text-slate-500 uppercase tracking-wider bg-slate-900 border-b border-slate-800">
                             <tr>
-                                <th className="px-4 py-3">ID</th>
-                                <th className="px-4 py-3">Severity</th>
-                                <th className="px-4 py-3">Title</th>
-                                <th className="px-4 py-3">Status</th>
-                                <th className="px-4 py-3">Assignee</th>
-                                <th className="px-4 py-3">Created</th>
-                                <th className="px-4 py-3"></th>
+                                <th className="px-3 py-2">Case ID</th>
+                                <th className="px-3 py-2">Severity</th>
+                                <th className="px-3 py-2">Title</th>
+                                <th className="px-3 py-2">Status</th>
+                                <th className="px-3 py-2">Assignee</th>
+                                <th className="px-3 py-2">Created</th>
+                                <th className="px-3 py-2 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody className="divide-y divide-slate-800/50">
                             {mockIncidents.map(incident => (
-                                <tr key={incident.id} className="border-b border-slate-800 hover:bg-slate-800/50 transition-colors">
-                                    <td className="px-4 py-3 font-mono text-cyan-400">{incident.id}</td>
-                                    <td className="px-4 py-3">
-                                        <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${incident.severity === 'Critical' ? 'bg-red-900/50 text-red-400 border border-red-900' :
-                                                incident.severity === 'High' ? 'bg-orange-900/50 text-orange-400 border border-orange-900' :
-                                                    'bg-blue-900/50 text-blue-400 border border-blue-900'
+                                <tr key={incident.id} className="hover:bg-slate-800/30 transition-colors group">
+                                    <td className="px-3 py-2 font-mono text-cyan-400 text-xs">{incident.id}</td>
+                                    <td className="px-3 py-2">
+                                        <div className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${incident.severity === 'Critical' ? 'bg-red-500/10 text-red-400 border border-red-500/20 shadow-[0_0_8px_rgba(239,68,68,0.1)]' :
+                                            incident.severity === 'High' ? 'bg-orange-500/10 text-orange-400 border border-orange-500/20' :
+                                                'bg-blue-500/10 text-blue-400 border border-blue-500/20'
                                             }`}>
+                                            {incident.severity === 'Critical' && <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>}
                                             {incident.severity}
-                                        </span>
+                                        </div>
                                     </td>
-                                    <td className="px-4 py-3 font-medium text-slate-200">{incident.title}</td>
-                                    <td className="px-4 py-3">
-                                        <span className={`flex items-center gap-1.5 ${incident.status === 'Open' ? 'text-red-400' :
-                                                incident.status === 'Resolved' ? 'text-green-400' : 'text-yellow-400'
+                                    <td className="px-3 py-2 font-medium text-slate-200 text-sm truncate max-w-[250px] group-hover:text-cyan-100 transition-colors" title={incident.title}>{incident.title}</td>
+                                    <td className="px-3 py-2">
+                                        <span className={`flex items-center gap-1.5 text-xs font-medium ${incident.status === 'Open' ? 'text-red-400' :
+                                            incident.status === 'Resolved' ? 'text-green-400' : 'text-amber-400'
                                             }`}>
                                             {incident.status === 'Resolved' ? <CheckCircle2 className="h-3 w-3" /> : <AlertCircle className="h-3 w-3" />}
                                             {incident.status}
                                         </span>
                                     </td>
-                                    <td className="px-4 py-3 text-slate-400">{incident.assignee}</td>
-                                    <td className="px-4 py-3 text-slate-500">{incident.created_at}</td>
-                                    <td className="px-4 py-3 text-right">
-                                        <Link href={`/incidents/${incident.id}`}>
-                                            <Button variant="ghost" size="sm" className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-950">
-                                                View Case
+                                    <td className="px-3 py-2 text-slate-400 text-xs">
+                                        {incident.assignee === 'Unassigned' ? (
+                                            <span className="text-slate-500 italic">Unassigned</span>
+                                        ) : (
+                                            <span className="flex items-center gap-1.5">
+                                                <div className="w-4 h-4 rounded-full bg-slate-700 flex items-center justify-center text-[8px] font-bold text-slate-300">
+                                                    {incident.assignee.charAt(0)}
+                                                </div>
+                                                {incident.assignee}
+                                            </span>
+                                        )}
+                                    </td>
+                                    <td className="px-3 py-2 text-slate-500 text-xs font-mono">{incident.created_at}</td>
+                                    <td className="px-3 py-2 text-right">
+                                        <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <Button variant="ghost" size="sm" className="h-7 px-2 text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
+                                                Assign to Me
                                             </Button>
-                                        </Link>
+                                            <Link href={`/incidents/${incident.id}`}>
+                                                <Button variant="ghost" size="sm" className="h-7 px-2 text-[10px] bg-cyan-950/50 hover:bg-cyan-900 border border-cyan-900 text-cyan-400">
+                                                    View Case
+                                                </Button>
+                                            </Link>
+                                        </div>
                                     </td>
                                 </tr>
                             ))}

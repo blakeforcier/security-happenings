@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Globe, Network, ShieldCheck, Binary, FileSearch } from "lucide-react"
+import { Globe, Network, ShieldCheck, Binary, FileSearch, ShieldAlert } from "lucide-react"
 
 const tools = [
     {
@@ -42,6 +42,14 @@ const tools = [
         icon: FileSearch,
         color: "text-red-500",
         bg: "bg-red-500/10",
+    },
+    {
+        name: "URLhaus Feed",
+        description: "Live feed of malicious URLs (malware/phishing) from Abuse.ch URLhaus.",
+        href: "/tools/urlhaus",
+        icon: ShieldAlert,
+        color: "text-orange-500",
+        bg: "bg-orange-500/10",
     }
 ]
 

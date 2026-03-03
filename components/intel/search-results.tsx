@@ -1,7 +1,6 @@
 "use client"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "lucide-react"
 import { ThreatItem } from "@/lib/intel"
 
 interface SearchResultsProps {
@@ -16,7 +15,7 @@ export function SearchResults({ results }: SearchResultsProps) {
     return (
         <div className="space-y-4">
             {results.map((item) => (
-                <Card key={item.id} className="border-l-4 border-l-cyan-500 bg-slate-900/40 hover:bg-slate-900/60 transition-colors">
+                <Card key={item.id} className="border-l-4 border-l-cyan-500 bg-slate-900/50 backdrop-blur-sm border-y-slate-800 border-r-slate-800 hover:bg-slate-800/80 hover:border-l-cyan-400 transition-all shadow-lg hover:shadow-cyan-900/20">
                     <CardHeader className="pb-2">
                         <div className="flex items-start justify-between">
                             <div>
@@ -38,7 +37,8 @@ export function SearchResults({ results }: SearchResultsProps) {
                                 </CardDescription>
                             </div>
                             {item.source === 'CISA_KEV' && (
-                                <div className="px-2 py-1 rounded text-xs font-bold bg-red-900/50 text-red-500 border border-red-800">
+                                <div className="flex items-center gap-2 px-2.5 py-1 rounded bg-red-500/10 border border-red-500/20 text-xs font-bold text-red-500 shadow-[0_0_10px_rgba(239,68,68,0.1)]">
+                                    <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                                     KEV
                                 </div>
                             )}

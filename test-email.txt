@@ -1,0 +1,8 @@
+Return-Path: <hacker@spoofed-domain.com>  
+Received: from malicious.server.com (192.168.100.50) by mx.google.com with ESMTPS id xyz; Mon, 02 Mar 2026 15:45:00 -0700  
+Authentication-Results: mx.google.com; spf=fail (google.com: domain of hacker@spoofed-domain.com does not designate 192.168.100.50 as permitted sender) smtp.mailfrom=hacker@spoofed-domain.com; dkim=fail header.i=@spoofed-domain.com header.s=selector header.b=abc; dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=legit-bank.com  
+From: Security Alerts <alerts@legit-bank.com>  
+To: victim@company.com  
+Subject: URGENT: Account Suspension Notice  
+Date: Mon, 02 Mar 2026 15:40:00 -0700  
+Message-ID: <1234567890.alerts@legit-bank.com> 

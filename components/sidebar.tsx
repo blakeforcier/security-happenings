@@ -2,15 +2,17 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Shield, Radio, PenTool, AlertTriangle, LayoutDashboard, Wifi } from "lucide-react"
+import { Shield, Radio, PenTool, AlertTriangle, LayoutDashboard, Share2, Mail } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const navigation = [
     { name: "Dashboard", href: "/", icon: LayoutDashboard },
-    { name: "Network Status", href: "/status", icon: Wifi },
     { name: "Threat Intel", href: "/intel", icon: Radio },
-    { name: "Tools", href: "/tools", icon: PenTool },
     { name: "Incidents", href: "/incidents", icon: AlertTriangle },
+    { name: "Tools & Utilities", href: "/tools", icon: PenTool },
+    { name: "Log Parser", href: "/tools/parser", icon: Shield },
+    { name: "PCAP Analyzer", href: "/tools/pcap", icon: Share2 },
+    { name: "Email Headers", href: "/tools/email-headers", icon: Mail },
 ]
 
 export function Sidebar() {
